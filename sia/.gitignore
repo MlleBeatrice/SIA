@@ -1,0 +1,36 @@
+# Environment variables (NEVER commit real keys)
+.env
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Pytest
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Generated output (large files, regenerable)
+data/output/illustrations/*.png
+data/output/illustrations/*.jpg
+data/output/pages/*.png
+data/output/pages/*.jpg
+data/output/pdf/*.pdf
+
+# Intermediate data (regenerable)
+data/intermediate/document_structures/*.json
+data/intermediate/knowledge_bases/*.json
+data/intermediate/scenarios/*.json
+data/intermediate/storyboards/*.json

@@ -1,0 +1,4 @@
+# Story Intelligence Academy (SIA) — P0
+# Dependencies will be added progressively as engines are implemented.
+#
+# Phase 0: No external dependencies required yet.
