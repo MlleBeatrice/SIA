@@ -8,8 +8,15 @@ from pathlib import Path
 
 def load_env():
     """
-    Load .env file into environment variables.
-    Simple implementation without external dependencies.
+    Load configuration into environment variables.
+
+    Sources, in order of precedence (existing os.environ always wins):
+    1. A local .env file (developer machine).
+    2. Streamlit secrets (st.secrets) when running on Streamlit Cloud, where
+       there is no .env file. Secrets are configured in the app settings UI.
+
+    This keeps local development and cloud deployment working with the same
+    code, and never requires committing a real key to the repository.
     """
     env_path = Path(__file__).parent.parent.parent / ".env"
     if env_path.exists():
@@ -24,6 +31,35 @@ def load_env():
                     value = value.strip()
                     if key and key not in os.environ:
                         os.environ[key] = value
+
+    _load_streamlit_secrets()
+
+
+def _load_streamlit_secrets():
+    """
+    Best-effort load of Streamlit secrets into os.environ.
+
+    Silently does nothing if Streamlit is not installed or no secrets are
+    configured (e.g. plain CLI usage). Existing environment values take
+    precedence, so a local .env is never overridden.
+    """
+    try:
+        import streamlit as st
+    except Exception:
+        return
+
+    try:
+        secrets = st.secrets
+    except Exception:
+        # Accessing st.secrets with no secrets file raises; ignore quietly.
+        return
+
+    try:
+        for key, value in secrets.items():
+            if isinstance(value, (str, int, float)) and key not in os.environ:
+                os.environ[key] = str(value)
+    except Exception:
+        return
 
 
 # --- LLM Provider ---

@@ -1,6 +1,9 @@
 # Environment variables (NEVER commit real keys)
 .env
 
+# Streamlit secrets (NEVER commit real keys; use the .example file)
+.streamlit/secrets.toml
+
 # Python virtual environment
 .venv/
 venv/

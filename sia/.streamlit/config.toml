@@ -1,0 +1,12 @@
+# Streamlit runtime configuration.
+
+[server]
+# Larger uploads for pedagogical PDFs (MB).
+maxUploadSize = 50
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
