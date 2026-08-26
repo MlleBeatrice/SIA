@@ -1,0 +1,140 @@
+{
+  "metadata": {
+    "source_file": "physique_forces_newton.pdf",
+    "page_count": 4,
+    "extraction_date": "2026-08-20T10:00:00"
+  },
+  "educational_profile": {
+    "language": "fr"
+  },
+  "content": [
+    {
+      "type": "heading",
+      "text": "Les Lois de Newton",
+      "page": 1,
+      "position": {"x": 50, "y": 30, "width": 400, "height": 40},
+      "level": 1,
+      "children": []
+    },
+    {
+      "type": "paragraph",
+      "text": "La mécanique newtonienne est le fondement de la physique classique. Elle décrit le mouvement des objets soumis à des forces.",
+      "page": 1,
+      "position": {"x": 50, "y": 80, "width": 500, "height": 30},
+      "level": 0,
+      "children": []
+    },
+    {
+      "type": "heading",
+      "text": "Concept de Force",
+      "page": 1,
+      "position": {"x": 50, "y": 130, "width": 300, "height": 30},
+      "level": 2,
+      "children": []
+    },
+    {
+      "type": "paragraph",
+      "text": "Une force est une interaction entre deux objets qui peut modifier l'état de mouvement ou la forme d'un objet. Elle est caractérisée par une direction, un sens et une intensité.",
+      "page": 1,
+      "position": {"x": 50, "y": 170, "width": 500, "height": 50},
+      "level": 0,
+      "children": []
+    },
+    {
+      "type": "heading",
+      "text": "Première loi de Newton (Principe d'inertie)",
+      "page": 2,
+      "position": {"x": 50, "y": 30, "width": 400, "height": 30},
+      "level": 2,
+      "children": []
+    },
+    {
+      "type": "paragraph",
+      "text": "Tout corps persévère dans son état de repos ou de mouvement rectiligne uniforme, à moins qu'une force extérieure n'agisse sur lui.",
+      "page": 2,
+      "position": {"x": 50, "y": 70, "width": 500, "height": 40},
+      "level": 0,
+      "children": []
+    },
+    {
+      "type": "heading",
+      "text": "Deuxième loi de Newton (Principe fondamental de la dynamique)",
+      "page": 2,
+      "position": {"x": 50, "y": 130, "width": 500, "height": 30},
+      "level": 2,
+      "children": []
+    },
+    {
+      "type": "paragraph",
+      "text": "L'accélération d'un objet est proportionnelle à la force nette qui s'exerce sur lui et inversement proportionnelle à sa masse.",
+      "page": 2,
+      "position": {"x": 50, "y": 170, "width": 500, "height": 40},
+      "level": 0,
+      "children": []
+    },
+    {
+      "type": "formula",
+      "text": "F = m × a",
+      "page": 3,
+      "position": {"x": 150, "y": 50, "width": 200, "height": 40},
+      "level": 0,
+      "children": []
+    },
+    {
+      "type": "paragraph",
+      "text": "où F est la force en Newton (N), m est la masse en kilogramme (kg), et a est l'accélération en mètre par seconde carrée (m/s²).",
+      "page": 3,
+      "position": {"x": 50, "y": 100, "width": 500, "height": 30},
+      "level": 0,
+      "children": []
+    },
+    {
+      "type": "heading",
+      "text": "Poids d'un objet",
+      "page": 3,
+      "position": {"x": 50, "y": 150, "width": 300, "height": 30},
+      "level": 2,
+      "children": []
+    },
+    {
+      "type": "paragraph",
+      "text": "Le poids est la force d'attraction gravitationnelle exercée par la Terre sur un objet. Il dépend de la masse de l'objet et de l'intensité de la pesanteur.",
+      "page": 3,
+      "position": {"x": 50, "y": 190, "width": 500, "height": 40},
+      "level": 0,
+      "children": []
+    },
+    {
+      "type": "formula",
+      "text": "P = m × g",
+      "page": 3,
+      "position": {"x": 150, "y": 240, "width": 200, "height": 40},
+      "level": 0,
+      "children": []
+    },
+    {
+      "type": "paragraph",
+      "text": "où P est le poids en Newton (N), m est la masse en kilogramme (kg), et g est l'intensité de la pesanteur (g ≈ 9,81 m/s² sur Terre).",
+      "page": 3,
+      "position": {"x": 50, "y": 290, "width": 500, "height": 30},
+      "level": 0,
+      "children": []
+    },
+    {
+      "type": "heading",
+      "text": "Exemple d'application",
+      "page": 4,
+      "position": {"x": 50, "y": 30, "width": 300, "height": 30},
+      "level": 2,
+      "children": []
+    },
+    {
+      "type": "paragraph",
+      "text": "Un objet de masse m = 5 kg est posé sur une table. Calculons son poids : P = m × g = 5 × 9,81 = 49,05 N. L'objet exerce donc une force de 49,05 Newton sur la table.",
+      "page": 4,
+      "position": {"x": 50, "y": 70, "width": 500, "height": 50},
+      "level": 0,
+      "children": []
+    }
+  ]
+}

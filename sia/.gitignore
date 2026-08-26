@@ -34,3 +34,16 @@ data/intermediate/document_structures/*.json
 data/intermediate/knowledge_bases/*.json
 data/intermediate/scenarios/*.json
 data/intermediate/storyboards/*.json
+
+# Integration test outputs (regenerable)
+data/output/test_imole/
+
+# Image cache (regenerable; keyed by fingerprint)
+data/output/cache/
+
+# Input documents (user data, not versioned; test fixtures live in tests/)
+data/input/*.pdf
+
+# Per-run pipeline output (regenerable)
+data/output/run_*/
+data/output/ui_run_*/
