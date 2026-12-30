@@ -219,7 +219,7 @@ export default function ComicReaderPage() {
 
         {currentScene === scenes.length - 1 ? (
           <Link href={`/dashboard/courses/${id}/quiz`}>
-            <Button>
+            <Button variant="gold">
               Passer le quiz
               <ArrowRight className="w-4 h-4" />
             </Button>

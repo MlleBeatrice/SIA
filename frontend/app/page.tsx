@@ -91,7 +91,7 @@ export default function LandingPage() {
               </div>
 
               <div className="glass p-6 rounded-xl">
-                <GraduationCap className="w-12 h-12 text-accent mb-4 mx-auto" />
+                <GraduationCap className="w-12 h-12 text-gold-light mb-4 mx-auto" />
                 <h3 className="text-white font-semibold mb-2">Bande dessinée</h3>
                 <p className="text-gray-300 text-sm">Histoire pédagogique illustrée</p>
               </div>

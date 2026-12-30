@@ -78,7 +78,7 @@ export default function DashboardPage() {
         {[
           { label: 'Cours importés',  value: stats?.courses_imported,  icon: Upload,   color: 'text-primary',   bg: 'bg-primary/10' },
           { label: 'BD créées',       value: stats?.comics_generated,  icon: BookOpen, color: 'text-secondary', bg: 'bg-secondary/10' },
-          { label: 'Quiz complétés',  value: stats?.quizzes_completed, icon: Trophy,   color: 'text-accent',    bg: 'bg-accent/10' },
+          { label: 'Quiz complétés',  value: stats?.quizzes_completed, icon: Trophy,   color: 'text-gold-dark', bg: 'bg-gold/15' },
           {
             label: 'Score moyen',
             value: stats?.average_score != null ? `${stats.average_score}%` : '--',

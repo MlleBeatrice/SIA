@@ -10,6 +10,8 @@ const buttonVariants = cva(
       variant: {
         default:
           'bg-gradient-sia text-white shadow hover:shadow-lg hover:scale-105',
+        gold:
+          'bg-gradient-gold text-navy font-semibold shadow-[0_4px_14px_rgba(245,158,11,0.35)] hover:shadow-[0_6px_20px_rgba(245,158,11,0.45)] hover:scale-105',
         secondary:
           'bg-secondary text-white hover:bg-secondary/90',
         outline:

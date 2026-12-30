@@ -39,6 +39,13 @@ const config: Config = {
           light: '#22D3EE',
           dark: '#0891B2',
         },
+        // Couleur complémentaire chaude (énergie, réussites, actions fortes)
+        gold: {
+          DEFAULT: '#F59E0B',
+          light: '#FBBF24',
+          dark: '#D97706',
+          soft: '#FEF3C7',
+        },
         surface: {
           DEFAULT: '#F8FAFC',
           light: '#FFFFFF',
@@ -79,8 +86,9 @@ const config: Config = {
       },
       backgroundImage: {
         'gradient-sia': 'linear-gradient(135deg, #2563EB 0%, #4F46E5 45%, #7C3AED 100%)',
+        'gradient-gold': 'linear-gradient(135deg, #FBBF24 0%, #F59E0B 55%, #F97316 100%)',
         'gradient-hero':
-          'radial-gradient(circle at top left, #2563EB 0%, transparent 40%), radial-gradient(circle at bottom right, #7C3AED 0%, transparent 40%), #08111F',
+          'radial-gradient(circle at top left, #2563EB 0%, transparent 42%), radial-gradient(circle at bottom right, #7C3AED 0%, transparent 42%), radial-gradient(circle at 70% 15%, rgba(245,158,11,0.18) 0%, transparent 30%), #08111F',
       },
       borderRadius: {
         lg: 'var(--radius)',

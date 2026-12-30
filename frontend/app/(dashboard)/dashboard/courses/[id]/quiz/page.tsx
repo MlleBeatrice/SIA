@@ -116,12 +116,12 @@ export default function QuizPage() {
       <div className="max-w-2xl mx-auto">
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
           <Card className="mb-6 overflow-hidden">
-            <div className={cn('p-8 text-center', passed ? 'bg-green-50' : 'bg-amber-50')}>
+            <div className={cn('p-8 text-center', passed ? 'bg-gold-soft' : 'bg-slate-50')}>
               <div className="flex justify-center mb-4">
                 {passed ? (
-                  <Trophy className="w-16 h-16 text-green-500" />
+                  <Trophy className="w-16 h-16 text-gold-dark" />
                 ) : (
-                  <CheckCircle className="w-16 h-16 text-amber-500" />
+                  <CheckCircle className="w-16 h-16 text-primary" />
                 )}
               </div>
               <h2 className="font-heading text-3xl font-bold text-navy mb-2">

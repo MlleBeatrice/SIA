@@ -17,6 +17,9 @@
     --secondary: #4F46E5;
     --accent: #7C3AED;
     --cyan: #06B6D4;
+    --gold: #F59E0B;
+    --gold-light: #FBBF24;
+    --gold-dark: #D97706;
     --background: #FFFFFF;
     --surface: #F8FAFC;
     --dark: #08111F;
@@ -93,6 +96,16 @@
   .btn-gradient {
     @apply bg-gradient-sia text-white px-6 py-3 rounded-lg font-medium;
     @apply transition-all duration-200 hover:scale-105 hover:shadow-lg;
+  }
+
+  /* Bouton or : action forte / énergie (couleur complémentaire) */
+  .btn-gold {
+    @apply bg-gradient-gold text-navy px-6 py-3 rounded-lg font-semibold;
+    @apply transition-all duration-200 hover:scale-105;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+  }
+  .btn-gold:hover {
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45);
   }
 
   /* Glassmorphism */
