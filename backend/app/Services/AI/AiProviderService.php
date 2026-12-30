@@ -27,7 +27,7 @@ class AiProviderService
     {
         $this->apiKey        = config('services.groq.api_key');
         $this->baseUrl       = config('services.groq.base_url', 'https://api.groq.com/openai/v1');
-        $this->defaultModel  = config('services.groq.model', 'llama-3.1-70b-versatile');
+        $this->defaultModel  = config('services.groq.model', 'llama-3.3-70b-versatile');
         $this->fallbackModel = config('ai.retry.fallback_model', 'llama-3.1-8b-instant');
         $this->retryConfig   = config('ai.retry');
     }
