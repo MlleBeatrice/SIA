@@ -29,8 +29,8 @@ const icons = {
 const colors = {
   success: 'text-green-600 bg-green-50 border-green-200',
   error:   'text-red-600 bg-red-50 border-red-200',
-  warning: 'text-amber-600 bg-amber-50 border-amber-200',
-  info:    'text-blue-600 bg-blue-50 border-blue-200',
+  warning: 'text-orange-600 bg-orange-50 border-orange-200',
+  info:    'text-primary bg-primary/5 border-primary/20',
 };
 
 function Toast({ toast, onRemove }: ToastProps) {

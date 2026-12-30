@@ -68,7 +68,7 @@ export default function PipelineTracker({
               isFailed
                 ? 'bg-red-50 text-red-700 border border-red-200'
                 : awaitingValidation
-                ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                ? 'bg-orange-50 text-orange-700 border border-orange-200'
                 : isComplete
                 ? 'bg-green-50 text-green-700 border border-green-200'
                 : 'bg-primary/5 text-primary border border-primary/20'
@@ -145,7 +145,7 @@ function StepIcon({ status }: { status: string }) {
     return <XCircle className="w-5 h-5 text-red-500 flex-shrink-0" />;
   }
   if (status === 'awaiting_validation') {
-    return <AlertTriangle className="w-5 h-5 text-amber-500 flex-shrink-0" />;
+    return <AlertTriangle className="w-5 h-5 text-orange-500 flex-shrink-0" />;
   }
   return <Clock className="w-5 h-5 text-gray-300 flex-shrink-0" />;
 }

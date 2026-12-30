@@ -116,7 +116,7 @@ export default function QuizPage() {
       <div className="max-w-2xl mx-auto">
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
           <Card className="mb-6 overflow-hidden">
-            <div className={cn('p-8 text-center', passed ? 'bg-gold-soft' : 'bg-slate-50')}>
+            <div className={cn('p-8 text-center', passed ? 'bg-gold-soft' : 'bg-surface-dark')}>
               <div className="flex justify-center mb-4">
                 {passed ? (
                   <Trophy className="w-16 h-16 text-gold-dark" />
@@ -152,7 +152,7 @@ export default function QuizPage() {
                       <Star
                         className={cn(
                           'w-8 h-8',
-                          star <= feedbackRating ? 'fill-amber-400 text-amber-400' : 'text-gray-300'
+                          star <= feedbackRating ? 'fill-primary text-primary' : 'text-gray-300'
                         )}
                       />
                     </button>

@@ -18,43 +18,43 @@ const config: Config = {
     },
     extend: {
       colors: {
-        // SIA Brand Colors
+        // SIA Brand Colors — palette entièrement orange
         primary: {
-          DEFAULT: '#2563EB',
-          light: '#3B82F6',
-          dark: '#1E40AF',
+          DEFAULT: '#F97316',
+          light: '#FB923C',
+          dark: '#EA580C',
         },
         secondary: {
-          DEFAULT: '#4F46E5',
-          light: '#6366F1',
-          dark: '#3730A3',
+          DEFAULT: '#EA580C',
+          light: '#F97316',
+          dark: '#C2410C',
         },
         accent: {
-          DEFAULT: '#7C3AED',
-          light: '#8B5CF6',
-          dark: '#6D28D9',
+          DEFAULT: '#C2410C',
+          light: '#F97316',
+          dark: '#9A3412',
         },
+        // Nuance orange claire (variété, sans jaune)
         cyan: {
-          DEFAULT: '#06B6D4',
-          light: '#22D3EE',
-          dark: '#0891B2',
+          DEFAULT: '#FB923C',
+          light: '#FDBA74',
+          dark: '#F97316',
         },
-        // Couleur complémentaire chaude (énergie, réussites, actions fortes)
         gold: {
-          DEFAULT: '#F59E0B',
-          light: '#FBBF24',
-          dark: '#D97706',
-          soft: '#FEF3C7',
+          DEFAULT: '#EA580C',
+          light: '#FB923C',
+          dark: '#C2410C',
+          soft: '#FFEDD5',
         },
         surface: {
-          DEFAULT: '#F8FAFC',
+          DEFAULT: '#FFF7ED',
           light: '#FFFFFF',
-          dark: '#E2E8F0',
+          dark: '#FFEDD5',
         },
-        midnight: '#08111F',
-        navy: '#0F172A',
-        slate: '#1E293B',
-        silver: '#CBD5E1',
+        midnight: '#1A0E06',
+        navy: '#3A220F',
+        slate: '#7C5A46',
+        silver: '#E7D5C7',
 
         // Functional colors
         border: 'hsl(var(--border))',
@@ -85,10 +85,10 @@ const config: Config = {
         mono: ['"JetBrains Mono"', 'Consolas', 'monospace'],
       },
       backgroundImage: {
-        'gradient-sia': 'linear-gradient(135deg, #2563EB 0%, #4F46E5 45%, #7C3AED 100%)',
-        'gradient-gold': 'linear-gradient(135deg, #FBBF24 0%, #F59E0B 55%, #F97316 100%)',
+        'gradient-sia': 'linear-gradient(135deg, #FDBA74 0%, #F97316 50%, #C2410C 100%)',
+        'gradient-gold': 'linear-gradient(135deg, #FB923C 0%, #F97316 55%, #EA580C 100%)',
         'gradient-hero':
-          'radial-gradient(circle at top left, #2563EB 0%, transparent 42%), radial-gradient(circle at bottom right, #7C3AED 0%, transparent 42%), radial-gradient(circle at 70% 15%, rgba(245,158,11,0.18) 0%, transparent 30%), #08111F',
+          'radial-gradient(circle at top left, #EA580C 0%, transparent 45%), radial-gradient(circle at bottom right, #F97316 0%, transparent 45%), radial-gradient(circle at 70% 15%, rgba(253,186,116,0.22) 0%, transparent 32%), #1A0E06',
       },
       borderRadius: {
         lg: 'var(--radius)',

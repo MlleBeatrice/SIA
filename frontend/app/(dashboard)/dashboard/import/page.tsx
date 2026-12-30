@@ -199,7 +199,7 @@ export default function ImportPage() {
                 <p className="text-xs text-text-light mt-1">
                   {text.length} caractères
                   {text.length < 100 && text.length > 0 && (
-                    <span className="text-amber-500"> (minimum 100)</span>
+                    <span className="text-orange-500"> (minimum 100)</span>
                   )}
                 </p>
               </div>

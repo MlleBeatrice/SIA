@@ -11,26 +11,26 @@
 
 @layer base {
   :root {
-    /* SIA Brand Colors */
-    --primary: #2563EB;
-    --primary-light: #3B82F6;
-    --secondary: #4F46E5;
-    --accent: #7C3AED;
-    --cyan: #06B6D4;
-    --gold: #F59E0B;
-    --gold-light: #FBBF24;
-    --gold-dark: #D97706;
+    /* SIA Brand Colors — palette orange */
+    --primary: #F97316;
+    --primary-light: #FB923C;
+    --secondary: #EA580C;
+    --accent: #C2410C;
+    --cyan: #FB923C;
+    --gold: #EA580C;
+    --gold-light: #FB923C;
+    --gold-dark: #C2410C;
     --background: #FFFFFF;
-    --surface: #F8FAFC;
-    --dark: #08111F;
-    --dark-2: #0F172A;
-    --border: #E2E8F0;
-    --text: #0F172A;
-    --text-light: #64748B;
+    --surface: #FFF7ED;
+    --dark: #1A0E06;
+    --dark-2: #3A220F;
+    --border: #FFE3C9;
+    --text: #3A220F;
+    --text-light: #8A6A53;
     --success: #22C55E;
-    --warning: #F59E0B;
+    --warning: #EA580C;
     --danger: #EF4444;
-    --gradient: linear-gradient(135deg, #2563EB, #4F46E5, #7C3AED);
+    --gradient: linear-gradient(135deg, #FDBA74, #F97316, #C2410C);
 
     /* shadcn/ui defaults */
     --radius: 0.5rem;
@@ -40,19 +40,19 @@
     --card-foreground: 222.2 84% 4.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 263 70% 50%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 263 70% 50%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --primary: 24.6 95% 53.1%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 20.5 90% 48%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 33 100% 96.5%;
+    --muted-foreground: 25 25% 45%;
+    --accent: 15 79% 41%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
+    --border: 30 100% 90%;
+    --input: 30 100% 90%;
+    --ring: 24.6 95% 53.1%;
   }
 
   .dark {
@@ -62,19 +62,19 @@
     --card-foreground: 210 40% 98%;
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 263 70% 50%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 263 70% 50%;
-    --accent-foreground: 210 40% 98%;
+    --primary: 27 96% 61%;
+    --primary-foreground: 20 60% 10%;
+    --secondary: 24.6 95% 53.1%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 20 20% 18%;
+    --muted-foreground: 30 15% 65%;
+    --accent: 24.6 95% 53.1%;
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
+    --border: 20 20% 20%;
+    --input: 20 20% 20%;
+    --ring: 27 96% 61%;
   }
 
   * {

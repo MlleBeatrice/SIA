@@ -121,10 +121,10 @@ export default function CourseDetailPage() {
 
       {/* Story validation */}
       {isAwaitingValidation && course.story && (
-        <Card className="mb-6 border-amber-200 bg-amber-50/50">
+        <Card className="mb-6 border-orange-200 bg-orange-50/50">
           <CardHeader>
             <CardTitle className="text-lg flex items-center gap-2">
-              <Edit3 className="w-5 h-5 text-amber-600" />
+              <Edit3 className="w-5 h-5 text-orange-600" />
               Validez l'histoire générée
             </CardTitle>
             <p className="text-sm text-text-light">

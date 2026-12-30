@@ -15,14 +15,14 @@ import type { Course } from '@/lib/store';
 
 const STATUS_META: Record<string, { label: string; variant: any; dot: string }> = {
   pending:             { label: 'En attente',    variant: 'outline',     dot: 'bg-gray-400' },
-  extracting:          { label: 'Extraction',    variant: 'secondary',   dot: 'bg-blue-400 animate-pulse' },
-  summarizing:         { label: 'Résumé',        variant: 'secondary',   dot: 'bg-blue-400 animate-pulse' },
-  writing_story:       { label: 'Histoire',      variant: 'secondary',   dot: 'bg-blue-400 animate-pulse' },
-  awaiting_validation: { label: 'Validation',    variant: 'warning',     dot: 'bg-amber-400' },
-  generating_scenes:   { label: 'Scènes',        variant: 'secondary',   dot: 'bg-indigo-400 animate-pulse' },
-  generating_images:   { label: 'Illustrations', variant: 'secondary',   dot: 'bg-indigo-400 animate-pulse' },
-  assembling_comic:    { label: 'Assemblage',    variant: 'secondary',   dot: 'bg-violet-400 animate-pulse' },
-  generating_quiz:     { label: 'Quiz',          variant: 'secondary',   dot: 'bg-violet-400 animate-pulse' },
+  extracting:          { label: 'Extraction',    variant: 'secondary',   dot: 'bg-orange-300 animate-pulse' },
+  summarizing:         { label: 'Résumé',        variant: 'secondary',   dot: 'bg-orange-300 animate-pulse' },
+  writing_story:       { label: 'Histoire',      variant: 'secondary',   dot: 'bg-orange-400 animate-pulse' },
+  awaiting_validation: { label: 'Validation',    variant: 'warning',     dot: 'bg-orange-500' },
+  generating_scenes:   { label: 'Scènes',        variant: 'secondary',   dot: 'bg-orange-500 animate-pulse' },
+  generating_images:   { label: 'Illustrations', variant: 'secondary',   dot: 'bg-orange-500 animate-pulse' },
+  assembling_comic:    { label: 'Assemblage',    variant: 'secondary',   dot: 'bg-orange-600 animate-pulse' },
+  generating_quiz:     { label: 'Quiz',          variant: 'secondary',   dot: 'bg-orange-600 animate-pulse' },
   completed:           { label: 'Terminé',       variant: 'success',     dot: 'bg-green-500' },
   failed:              { label: 'Échec',         variant: 'destructive', dot: 'bg-red-500' },
 };
