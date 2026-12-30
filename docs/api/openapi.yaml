@@ -1,0 +1,542 @@
+openapi: 3.0.3
+info:
+  title: SIA API
+  description: |
+    Story Intelligence Academy — API REST Laravel.
+    Toutes les routes protégées nécessitent un token Bearer (Laravel Sanctum).
+  version: 1.0.0
+  contact:
+    name: SIA Team
+
+servers:
+  - url: http://localhost:8000/api
+    description: Développement local
+  - url: https://api.sia.app/api
+    description: Production
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    User:
+      type: object
+      properties:
+        id:                    { type: integer }
+        name:                  { type: string }
+        email:                 { type: string, format: email }
+        role:                  { type: string, enum: [student, teacher, school] }
+        level:                 { type: string, enum: [middle_school, high_school, university, professional] }
+        field_of_study:        { type: string, nullable: true }
+        learning_goals:        { type: array, items: { type: string } }
+        preferred_comic_style: { type: string, enum: [cartoon, realistic, manga, minimalist] }
+        onboarding_completed:  { type: boolean }
+        created_at:            { type: string, format: date-time }
+
+    Course:
+      type: object
+      properties:
+        id:                 { type: integer }
+        title:              { type: string }
+        source_type:        { type: string, enum: [pdf, text] }
+        status:             { type: string, enum: [pending, extracting, summarizing, writing_story, awaiting_validation, generating_scenes, generating_images, assembling_comic, generating_quiz, completed, failed] }
+        pipeline_progress:  { type: integer, minimum: 0, maximum: 100 }
+        level:              { type: string }
+        preferred_comic_style: { type: string }
+        error_message:      { type: string, nullable: true }
+        created_at:         { type: string, format: date-time }
+
+    ProcessingJob:
+      type: object
+      properties:
+        id:        { type: integer }
+        step:      { type: string }
+        status:    { type: string, enum: [pending, processing, done, failed] }
+        attempt:   { type: integer }
+        message:   { type: string, nullable: true }
+        started_at:   { type: string, format: date-time, nullable: true }
+        completed_at: { type: string, format: date-time, nullable: true }
+
+    Quiz:
+      type: object
+      properties:
+        id:               { type: integer }
+        title:            { type: string }
+        total_questions:  { type: integer }
+        difficulty:       { type: string }
+        questions:
+          type: array
+          items:
+            $ref: '#/components/schemas/QuizQuestion'
+
+    QuizQuestion:
+      type: object
+      properties:
+        id:             { type: integer }
+        question_order: { type: integer }
+        question:       { type: string }
+        choices:
+          type: array
+          items:
+            type: object
+            properties:
+              label: { type: string }
+              text:  { type: string }
+        correct_answer: { type: string }
+        explanation:    { type: string, nullable: true }
+        type:           { type: string, enum: [multiple_choice, true_false, application] }
+
+    Error:
+      type: object
+      properties:
+        message: { type: string }
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items: { type: string }
+
+paths:
+
+  # ---------------------------------------------------------------------------
+  # Auth
+  # ---------------------------------------------------------------------------
+
+  /register:
+    post:
+      summary: Créer un compte
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password, password_confirmation]
+              properties:
+                name:                  { type: string, example: Marie Dupont }
+                email:                 { type: string, format: email }
+                password:              { type: string, minLength: 8 }
+                password_confirmation: { type: string }
+      responses:
+        '201':
+          description: Compte créé
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:  { $ref: '#/components/schemas/User' }
+                  token: { type: string }
+        '422':
+          description: Validation échouée
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+
+  /login:
+    post:
+      summary: Se connecter
+      tags: [Auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:    { type: string, format: email }
+                password: { type: string }
+      responses:
+        '200':
+          description: Connexion réussie
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:  { $ref: '#/components/schemas/User' }
+                  token: { type: string }
+        '422':
+          description: Identifiants incorrects
+
+  /logout:
+    post:
+      summary: Se déconnecter
+      tags: [Auth]
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Déconnecté
+
+  /user:
+    get:
+      summary: Profil de l'utilisateur connecté
+      tags: [Auth]
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Utilisateur
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user: { $ref: '#/components/schemas/User' }
+
+  # ---------------------------------------------------------------------------
+  # User profile & onboarding
+  # ---------------------------------------------------------------------------
+
+  /user/profile:
+    get:
+      summary: Récupérer le profil complet
+      tags: [User]
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Profil avec settings
+    put:
+      summary: Mettre à jour le profil et les préférences
+      tags: [User]
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:                  { type: string }
+                level:                 { type: string, enum: [middle_school, high_school, university, professional] }
+                field_of_study:        { type: string }
+                learning_goals:        { type: array, items: { type: string } }
+                preferred_comic_style: { type: string, enum: [cartoon, realistic, manga, minimalist] }
+                settings:
+                  type: object
+                  properties:
+                    theme:                 { type: string, enum: [light, dark] }
+                    language:              { type: string, enum: [fr, en] }
+                    notifications_email:   { type: boolean }
+                    font_size:             { type: string, enum: [normal, large, xlarge] }
+      responses:
+        '200':
+          description: Profil mis à jour
+
+  /user/stats:
+    get:
+      summary: Statistiques simples de l'utilisateur
+      tags: [User]
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: Stats
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  stats:
+                    type: object
+                    properties:
+                      courses_imported:  { type: integer }
+                      comics_generated:  { type: integer }
+                      quizzes_completed: { type: integer }
+                      average_score:     { type: number, nullable: true }
+
+  /onboarding/step:
+    post:
+      summary: Valider une étape de l'onboarding
+      tags: [User]
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [step]
+              properties:
+                step:                  { type: integer, minimum: 1, maximum: 4 }
+                level:                 { type: string }
+                field_of_study:        { type: string }
+                learning_goals:        { type: array, items: { type: string } }
+                preferred_comic_style: { type: string }
+      responses:
+        '200':
+          description: Étape validée
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  step:     { type: integer }
+                  complete: { type: boolean }
+
+  # ---------------------------------------------------------------------------
+  # Courses
+  # ---------------------------------------------------------------------------
+
+  /courses:
+    get:
+      summary: Liste des cours de l'utilisateur
+      tags: [Courses]
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: page
+          in: query
+          schema: { type: integer, default: 1 }
+      responses:
+        '200':
+          description: Liste paginée
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/Course' }
+                  total:      { type: integer }
+                  last_page:  { type: integer }
+
+    post:
+      summary: Importer un cours (PDF ou texte)
+      tags: [Courses]
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [title, source_type]
+              properties:
+                title:       { type: string }
+                source_type: { type: string, enum: [pdf, text] }
+                file:        { type: string, format: binary, description: 'PDF uniquement, 10 Mo max' }
+                text:        { type: string, description: 'Requis si source_type = text' }
+      responses:
+        '201':
+          description: Cours créé, pipeline démarré
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  course: { $ref: '#/components/schemas/Course' }
+
+  /courses/{id}:
+    get:
+      summary: Détail d'un cours
+      tags: [Courses]
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Cours avec story, scènes, comic, quiz
+
+  /courses/{id}/status:
+    get:
+      summary: État du pipeline pour un cours
+      tags: [Courses]
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Statut et étapes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:             { type: string }
+                  pipeline_progress:  { type: integer }
+                  steps:
+                    type: array
+                    items: { $ref: '#/components/schemas/ProcessingJob' }
+
+  /courses/{id}/validate-story:
+    post:
+      summary: Valider (et optionnellement éditer) l'histoire générée
+      tags: [Courses]
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [content]
+              properties:
+                content: { type: string, minLength: 50 }
+      responses:
+        '200':
+          description: Histoire validée, pipeline BD lancé
+
+  /courses/{id}/feedback:
+    post:
+      summary: Soumettre une note de satisfaction
+      tags: [Courses]
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [rating]
+              properties:
+                rating:  { type: integer, minimum: 1, maximum: 5 }
+                comment: { type: string, maxLength: 1000 }
+      responses:
+        '201':
+          description: Feedback enregistré
+
+  # ---------------------------------------------------------------------------
+  # Comic
+  # ---------------------------------------------------------------------------
+
+  /courses/{courseId}/comic:
+    get:
+      summary: Récupérer la bande dessinée d'un cours
+      tags: [Comic]
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Comic avec scènes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  comic:
+                    type: object
+                    properties:
+                      id:          { type: integer }
+                      pdf_url:     { type: string, format: uri }
+                      cover_url:   { type: string, format: uri, nullable: true }
+                      total_pages: { type: integer }
+                      status:      { type: string }
+                  scenes:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:          { type: integer }
+                        scene_order: { type: integer }
+                        image_url:   { type: string, format: uri }
+                        dialogue:    { type: string, nullable: true }
+                        emotion:     { type: string, nullable: true }
+        '404':
+          description: BD non disponible
+
+  # ---------------------------------------------------------------------------
+  # Quiz
+  # ---------------------------------------------------------------------------
+
+  /courses/{courseId}/quiz:
+    get:
+      summary: Récupérer le quiz d'un cours
+      tags: [Quiz]
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Quiz avec questions
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  quiz: { $ref: '#/components/schemas/Quiz' }
+
+  /quizzes/{quizId}/submit:
+    post:
+      summary: Soumettre les réponses d'un quiz
+      tags: [Quiz]
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - name: quizId
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [answers]
+              properties:
+                answers:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      question_id: { type: integer }
+                      chosen:      { type: string, enum: [A, B, C, D] }
+                duration_seconds: { type: integer }
+      responses:
+        '200':
+          description: Résultats du quiz
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  score:      { type: integer }
+                  total:      { type: integer }
+                  percentage: { type: number }
+                  questions:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:             { type: integer }
+                        question:       { type: string }
+                        correct_answer: { type: string }
+                        user_answer:    { type: string }
+                        explanation:    { type: string, nullable: true }
+
+tags:
+  - name: Auth
+    description: Authentification et gestion de session
+  - name: User
+    description: Profil utilisateur, onboarding et statistiques
+  - name: Courses
+    description: Import et gestion des cours
+  - name: Comic
+    description: Lecture de la bande dessinée générée
+  - name: Quiz
+    description: Quiz pédagogique

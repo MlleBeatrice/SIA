@@ -1,0 +1,45 @@
+{
+  "name": "sia-monorepo",
+  "version": "1.0.0",
+  "description": "SIA - Story Intelligence Academy - Transform your knowledge into stories",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\" \"npm run dev:reverb\" \"npm run dev:queue\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && php artisan serve",
+    "dev:reverb": "cd backend && php artisan reverb:start",
+    "dev:queue": "cd backend && php artisan queue:work redis --tries=3",
+    "build:frontend": "cd frontend && npm run build",
+    "install:frontend": "cd frontend && npm install",
+    "install:backend": "cd backend && composer install",
+    "install:all": "npm run install:backend && npm run install:frontend",
+    "migrate": "cd backend && php artisan migrate",
+    "migrate:fresh": "cd backend && php artisan migrate:fresh --seed",
+    "test:backend": "cd backend && php artisan test",
+    "test:frontend": "cd frontend && npm run test"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/sia.git"
+  },
+  "keywords": [
+    "education",
+    "learning",
+    "storytelling",
+    "comic",
+    "ai",
+    "saas"
+  ],
+  "author": "SIA Team",
+  "license": "PROPRIETARY"
+}
