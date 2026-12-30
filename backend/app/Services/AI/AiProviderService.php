@@ -113,6 +113,7 @@ class AiProviderService
             'Authorization' => "Bearer {$this->apiKey}",
             'Content-Type'  => 'application/json',
         ])
+        ->withOptions(['verify' => config('ai.ca_bundle', true)])
         ->timeout(config('ai.providers.groq.timeout', 120))
         ->post("{$this->baseUrl}/chat/completions", [
             'model'       => $model,

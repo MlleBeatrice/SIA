@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Services\AI\AiProviderService;
 use App\Services\AI\ImoleService;
+use App\Services\AI\RemakeFaceService;
 use App\Services\AI\PromptBuilderService;
 use App\Services\Processing\ComicAssemblerService;
 use App\Services\Processing\PdfExtractorService;
@@ -17,6 +18,7 @@ class AppServiceProvider extends ServiceProvider
         // AI Services — singletons so config is loaded once
         $this->app->singleton(AiProviderService::class);
         $this->app->singleton(ImoleService::class);
+        $this->app->singleton(RemakeFaceService::class);
         $this->app->singleton(PromptBuilderService::class);
 
         // Processing Services

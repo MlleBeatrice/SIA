@@ -67,6 +67,27 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | RemakeFace Image Generation (fournisseur principal des images de BD)
+    |--------------------------------------------------------------------------
+    */
+
+    // Paquet de certificats SSL (Windows : PHP n'en a pas par défaut).
+    // Laisser vide sous Linux/macOS pour utiliser la vérification standard.
+    'ca_bundle' => env('CA_BUNDLE_PATH') ?: true,
+
+    'remakeface' => [
+        'timeout' => 180,
+        'size'    => env('REMAKEFACE_SIZE', '1024x1024'),
+        // Disque de stockage des images : "public" en local, "r2" en production.
+        'disk'    => env('REMAKEFACE_DISK', 'public'),
+        'retry' => [
+            'max_attempts'    => 3,
+            'backoff_seconds' => [10, 60, 180],
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Pipeline Prompt Settings
     |--------------------------------------------------------------------------
     */

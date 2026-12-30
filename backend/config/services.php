@@ -61,6 +61,12 @@ return [
         'base_url' => env('IMOLE_BASE_URL', 'https://api.imole.app/v1'),
     ],
 
+    'remakeface' => [
+        'api_key'  => env('REMAKEFACE_API_KEY'),
+        'base_url' => env('REMAKEFACE_BASE_URL', 'https://api.shadrakbessanh.me/img/v1'),
+        'model'    => env('REMAKEFACE_MODEL', 'banana_pro'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Cloudflare R2 Storage

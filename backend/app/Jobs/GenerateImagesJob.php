@@ -6,7 +6,7 @@ use App\Events\PipelineProgressUpdated;
 use App\Models\ComicScene;
 use App\Models\Course;
 use App\Models\ProcessingJob;
-use App\Services\AI\ImoleService;
+use App\Services\AI\RemakeFaceService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
@@ -23,7 +23,7 @@ class GenerateImagesJob implements ShouldQueue
 
     public function __construct(public Course $course) {}
 
-    public function handle(ImoleService $imole): void
+    public function handle(RemakeFaceService $imageGenerator): void
     {
         $job = ProcessingJob::where('course_id', $this->course->id)
             ->where('step', 'generating_images')->first();
@@ -46,7 +46,7 @@ class GenerateImagesJob implements ShouldQueue
             try {
                 $scene->update(['image_status' => 'generating']);
 
-                $imageUrl = $imole->generatePanel(
+                $imageUrl = $imageGenerator->generatePanel(
                     prompt:     $scene->image_prompt,
                     style:      $scene->comic_style,
                     sceneOrder: $scene->scene_order,
